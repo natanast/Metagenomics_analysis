@@ -36,16 +36,7 @@ rownames(mat_g) <- x$name
 colnames(mat_g) <- colnames(mat_g) |> str_split_i("\\_L001", 1)
 mat_g <- t(mat_g)
 
-
-# The same data at three taxonomic levels: species for diversity metrics,
-# genus for composition plots, phylum for a high-level overview.
-
-# mat_s <- load_bracken("abundance_table_species.tsv")
-# mat_g <- load_bracken("abundance_table_genus.tsv")
-mat_p <- load_bracken("abundance_table_phylum.tsv")
-
 dim(mat_g)
-# dim(mat_p)
 
 
 # taxonomic composition -----
@@ -111,5 +102,5 @@ gr3 <- ggplot(comp, aes(Sample, abundance, fill = taxon)) +
     )
 
 
-ggsave(plot = gr3, filename = "abudance_plot.png",
+ggsave(plot = gr3, filename = "abundance_plot.png",
        width = 12, height = 7, units = "in", dpi = 600)
